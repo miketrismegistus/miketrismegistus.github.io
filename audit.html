@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dime AI — 30-Minute Automation Audit Questionnaire</title>
+<style>
+  :root{--ink:#1a1a1a;--muted:#666;--line:#d9d9d9;--accent:#7c3aed;--bg:#fafafa;--card:#fff;--sec:#f3f0fb;--good:#16a34a;--bad:#dc2626;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;padding:24px;}
+  .wrap{max-width:880px;margin:0 auto;}
+  header{background:var(--accent);color:#fff;border-radius:12px;padding:28px 32px;margin-bottom:24px;}
+  header h1{font-size:26px;margin-bottom:6px;}
+  header p{opacity:.92;font-size:15px;}
+  header .meta{margin-top:14px;font-size:14px;display:flex;gap:24px;flex-wrap:wrap;}
+  header .meta b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;opacity:.7;margin-bottom:2px;}
+  header .meta span{border-bottom:1px solid rgba(255,255,255,.5);min-width:130px;display:inline-block;}
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+  .tl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;}
+  .tl .m{font-size:22px;font-weight:700;color:var(--accent);}
+  .tl b{display:block;margin:4px 0 4px;}
+  .tl span{font-size:13px;color:var(--muted);}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-bottom:20px;}
+  section>h2{font-size:19px;margin-bottom:4px;}
+  section>.sub{font-size:13.5px;color:var(--muted);margin-bottom:16px;}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--accent);}
+  .q{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);}
+  .q label.qtext{font-weight:600;display:block;margin-bottom:6px;font-size:15px;}
+  .q .when{font-size:12px;color:var(--muted);margin-bottom:10px;}
+  .q textarea{width:100%;min-height:56px;border:1px solid var(--line);border-radius:6px;padding:10px;font-family:inherit;font-size:14px;resize:vertical;}
+  .q input[type=text],.q input[type=number]{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px;font-size:14px;}
+  .q .hint{font-size:13px;color:var(--muted);margin-top:8px;}
+  .box{background:var(--sec);border-left:4px solid var(--accent);border-radius:6px;padding:14px 16px;margin:14px 0;font-size:14px;}
+  .box b{color:var(--accent);}
+  ul,ol{margin-left:20px;margin-bottom:8px;}
+  li{margin-bottom:6px;font-size:14.5px;}
+  .opblock{border:1px dashed var(--line);border-radius:10px;padding:14px;margin-bottom:12px;background:#fff;}
+  .opblock table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .opblock td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .opblock td:first-child{width:180px;color:var(--muted);font-size:12.5px;font-weight:600;}
+  .opblock input,.opblock select{width:100%;border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:13.5px;}
+  .opblock select{background:#fff;}
+  button.add{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:9px 16px;font-size:14px;cursor:pointer;}
+  .checks label{display:block;margin:4px 0;font-size:14.5px;}
+  .checks input{margin-right:8px;}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;margin:24px 0;}
+  .printbtn{text-align:right;margin-bottom:16px;}
+  .printbtn button{background:#111;color:#fff;border:none;border-radius:6px;padding:10px 18px;cursor:pointer;font-size:14px;}
+  .rm{float:right;color:var(--bad);cursor:pointer;font-size:13px;background:none;border:none;}
+  @media print{.printbtn{display:none;}section,.tl,.opblock{break-inside:avoid;border-color:#ccc;}.q textarea{min-height:44px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="printbtn"><button onclick="window.print()">Print / Save PDF</button></div>
+
+<header>
+  <h1>Dime AI — 30-Minute Automation Audit</h1>
+  <p>Discovery questionnaire. Goal: find where an AI agent can plug into a business workflow to save time — <b>augmentation, not replacement</b>. The agent does the prep; the human keeps the decisions.</p>
+  <div class="meta">
+    <div><b>Business</b><span contenteditable="true">__________</span></div>
+    <div><b>Owner</b><span contenteditable="true">__________</span></div>
+    <div><b>Date</b><span contenteditable="true">__________</span></div>
+    <div><b>Interviewer</b><span contenteditable="true">__________</span></div>
+  </div>
+</header>
+
+<div class="timeline">
+  <div class="tl"><div class="m">0–5 min</div><b>Open &amp; Rapport</b><span>Their story, why they booked, set the agenda. They talk ~80%.</span></div>
+  <div class="tl"><div class="m">5–25 min</div><b>Discover &amp; Map</b><span>Ladder pain, map ONE core flow, find plug-in points, quantify.</span></div>
+  <div class="tl"><div class="m">25–30 min</div><b>Pilot &amp; Close</b><span>Pick ONE pilot, book the next step, confirm decision-maker.</span></div>
+</div>
+
+<!-- ============ SECTION 0: PRE-CALL (client fills) ============ -->
+<section>
+  <h2>0. Pre-call form — send to client before the call</h2>
+  <div class="sub">Email this to them in advance. Saves 5 min of call time. If they didn't fill it, ask the first two questions verbally.</div>
+  <div class="q"><label class="qtext">What do you use every day? (check all that apply)</label>
+    <div class="checks">
+      <label><input type="checkbox"> Gmail / Outlook</label>
+      <label><input type="checkbox"> Google Calendar / Outlook Calendar</label>
+      <label><input type="checkbox"> A CRM (HubSpot, GoHighLevel, Salesforce, etc.)</label>
+      <label><input type="checkbox"> A spreadsheet for customers/leads</label>
+      <label><input type="checkbox"> A booking tool (Calendly, Cal.com, etc.)</label>
+      <label><input type="checkbox"> Invoicing (QuickBooks, Xero, Square, Stripe)</label>
+      <label><input type="checkbox"> Forms / website intake</label>
+      <label><input type="checkbox"> Task/project mgmt (Trello, Asana, Notion)</label>
+      <label><input type="checkbox"> Something else: <input type="text" style="width:auto;display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:4px;font-size:13px;"></label>
+    </div>
+  </div>
+  <div class="q"><label class="qtext">What's the #1 thing that eats your time every week?</label>
+    <textarea placeholder="Their words..."></textarea>
+  </div>
+  <div class="q"><label class="qtext">Roughly how many leads / customers / orders came in last month?</label>
+    <input type="number" placeholder="e.g. 40">
+    <div class="hint">This single number anchors every ROI estimate. Don't skip.</div>
+  </div>
+</section>
+
+<!-- ============ SECTION 1: OPEN ============ -->
+<section>
+  <h2>1. Open — get them talking (0–5 min)</h2>
+  <div class="sub">Never open with your pitch. One warm open question, then listen. Don't interrupt.</div>
+  <div class="q"><label class="qtext">"Before we dive in — what does a typical day look like? Walk me through a normal morning."</label>
+    <div class="when">Open their world. This reveals most of the opportunities.</div>
+    <textarea placeholder="Notes: roles they wear, tools they touch, where they got stuck..."></textarea>
+  </div>
+  <div class="q"><label class="qtext">"What made you book this call? What pushed you over the edge?"</label>
+    <div class="when">Capture verbatim — reuse their phrase in the recommendation.</div>
+    <textarea placeholder="Their words, verbatim..."></textarea>
+  </div>
+  <div class="q"><label class="qtext">"How many people are on the team, and who does the admin — you, staff, or a VA?"</label>
+    <div class="when">Scale + who's the bottleneck. Solo owners usually are.</div>
+    <textarea placeholder="Team size: ___ | Who does admin: ___"></textarea>
+  </div>
+  <div class="box"><b>Set the agenda honestly:</b> "Here's how I'll spend our 30 minutes — I'll ask how work flows day to day, spot a couple of places you're losing time, and if it feels like a fit, suggest one small thing we could automate as a pilot. Fair?"</div>
+</section>
+
+<!-- ============ SECTION 2: DISCOVER ============ -->
+<section>
+  <h2>2. Discover &amp; map the workflow (5–25 min)</h2>
+  <div class="sub">Ladder from general pain to specific tasks. Ask ONE question, then dig with "can you tell me more?" / "what does that actually look like?" / "how long does that take?" The magic is in the follow-ups.</div>
+
+  <h3>The pain ladder (broad → deep)</h3>
+  <div class="q"><label class="qtext">"What part of running the business drives you the most crazy or keeps you up at night?"</label>
+    <textarea placeholder="Their frustration..."></textarea>
+  </div>
+  <div class="q"><label class="qtext">"If a new customer came in right now, walk me through everything that happens from first message to paid invoice."</label>
+    <div class="when">THE highest-signal question. Maps the full flow + every manual handoff. Sketch as numbered steps.</div>
+    <textarea placeholder="1) They call/message ___  2) someone replies ___  3) ..."></textarea>
+  </div>
+  <div class="q"><label class="qtext">"Where do things fall through the cracks? Where do you say 'oh no, I forgot to ___'?"</label>
+    <div class="when">Surfaces follow-up / intake / no-show leaks automation fixes.</div>
+    <textarea placeholder="Forgotten: follow-ups, callbacks, invoices, intake..."></textarea>
+  </div>
+  <div class="q"><label class="qtext">"If you could wave a magic wand and make one task disappear this week, what would it be?"</label>
+    <div class="when">Self-prioritizes. Whatever they name is your #1 candidate.</div>
+    <textarea placeholder="Magic-wand task: ___"></textarea>
+  </div>
+
+  <h3>The workflow map (pick ONE core flow)</h3>
+  <div class="box"><b>Pick one flow</b> they opened up about (inbox, intake, scheduling, follow-up, quoting, CRM). Follow it end-to-end. Fill the table below. If the map isn't clean by ~min 14, move on — don't rabbit-hole.</div>
+  <div class="q"><label class="qtext">Core flow: <input type="text" style="width:auto;display:inline-block;min-width:200px;" placeholder="e.g. lead intake"></label>
+    <div class="when">Fill as they narrate: step, who does it, tool, how long/volume, is it judgment work (Y/N)?</div>
+    <textarea placeholder="Step 1: ___ (who: ___, tool: ___, time/volume: ___, judgment? Y/N)
+Step 2: ___
+Step 3: ___
+Bottleneck (the step everything waits on): ___"></textarea>
+  </div>
+
+  <h3>Hot zones — probe 2–3 that fit</h3>
+  <div class="box"><b>Pick the zones their answers hinted at.</b> You won't get through all 7 in 20 minutes. Each framed non-technically, around their job.</div>
+  <div class="q"><label class="qtext">📧 Email triage — "How many emails a day, and how much of your morning clears the inbox?"</label>
+    <textarea placeholder="Volume ___/day | Time ___/wk | Pain: ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">🗂 CRM — "How do you track customers and leads — spreadsheet, notes, or in your head? Is it up to date?"</label>
+    <textarea placeholder="Tool: ___ | Up to date? ___ | Data-entry time ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">📅 Scheduling — "When someone wants to book, how does that happen? Back-and-forth, phone tag, or online?"</label>
+    <textarea placeholder="Booking flow: ___ | No-shows? ___ | Coordination time ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">🛎 Intake — "When a new job comes in, where do the details live? Do they get re-typed anywhere?"</label>
+    <textarea placeholder="Intake path: ___ | Re-typed where? ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">🔁 Follow-up — "What happens to a lead who doesn't book right away? Do they get chased, by whom?"</label>
+    <div class="when">Often the highest-ROI opportunity (hot leads going cold).</div>
+    <textarea placeholder="Follow-up cadence: ___ | Leads lost: ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">💰 Quoting — "How do you put together a price? How long does a quote take?"</label>
+    <textarea placeholder="Build time: ___ | Tool: ___ | Delays: ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">🧾 Billing/reminders — "How do invoices go out, and how do you chase late payments?"</label>
+    <textarea placeholder="Invoicing: ___ | Chasing: ___ | Review requests: ___"></textarea>
+  </div>
+
+  <h3>Quantify (don't skip — this builds the business case)</h3>
+  <div class="q"><label class="qtext">"For that one task — roughly how many times a week does it happen, and how long does each take?"</label>
+    <div class="when">Frequency × duration = hours/week. You do the math, not them.</div>
+    <textarea placeholder="Task: ___ | Freq ___/wk × ___ min = ___ hrs/wk"></textarea>
+  </div>
+  <div class="box"><b>Red flags (write these down as instant plug-in points — no math needed):</b><br>
+  "we don't have a system for that" · "we use a spreadsheet for everything" · "it lives in [someone's] head/inbox" · "we've been meaning to ___" · "you never replied" complaints</div>
+</section>
+
+<!-- ============ SECTION 3: CAPTURE OPPORTUNITIES ============ -->
+<section>
+  <h2>3. Capture — the plug-in points</h2>
+  <div class="sub">For each automation opportunity, fill a block. The agent handles the prep; the human keeps the decision; some things never touch AI.</div>
+  <div id="opList"></div>
+  <button class="add" onclick="addOp()">＋ Add opportunity block</button>
+</section>
+
+<!-- ============ SECTION 4: CLOSE ============ -->
+<section>
+  <h2>4. Close — pilot &amp; next step (25–30 min)</h2>
+  <div class="sub">End strong: validate fit, pick ONE pilot, sell it, book the next step. Don't sell everything.</div>
+  <div class="q"><label class="qtext">"Of everything we talked about, [the magic-wand task / highest-hours task] stood out most. If I could take that off your plate, how much would that change your week?"</label>
+    <div class="when">Recap the value in THEIR words, confirm the payoff, get buy-in before proposing.</div>
+    <textarea placeholder="Owner's reaction: ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">"Here's what I'd suggest: a small pilot where I set up [one specific task] to run itself, and we review how much time it saves in the first two weeks. Sound worthwhile?"</label>
+    <div class="when">Sell a TINY pilot (1 task, ~2 weeks, clear success metric). Low risk = easy yes.</div>
+    <textarea placeholder="Pilot proposed: ___ | Success metric: ___ | Week-1 visible win: ___"></textarea>
+  </div>
+  <div class="q"><label class="qtext">"What does that need to save you, per week, for you to say this was worth it? And who'd make the final call on moving forward?"</label>
+    <div class="when">Qualify economic decision-maker. If it's not them, get an intro before ending.</div>
+    <textarea placeholder="Break-even: ___ | Decision maker: ___ | Present on call? Y/N"></textarea>
+  </div>
+  <div class="q"><label class="qtext">Data &amp; privacy — "Where does your client data live? Any constraints on what can go into a cloud tool?"</label>
+    <div class="when">Their data location + privacy walls. If there's a hard wall you can't meet, note it and walk away clean.</div>
+    <textarea placeholder="Data location: ___ | Constraints: ___"></textarea>
+  </div>
+  <div class="box"><b>Always book the next step before you hang up.</b> "I'll send a one-page plan tonight — can we meet Thursday to start the pilot?" Ambiguity kills the deal.</div>
+  <div class="q"><label class="qtext">Next step booked:</label>
+    <input type="text" placeholder="e.g. Pilot kickoff — Thu 10:00 / One-page plan sent tonight">
+  </div>
+</section>
+
+<!-- ============ SECTION 5: INTERNAL ============ -->
+<section>
+  <h2>5. Internal — Mike's notes (not shared with client)</h2>
+  <div class="sub">Hidden from client. No "replaces" language anywhere — augmentation only.</div>
+  <div class="q"><label class="qtext">Estimated hours/week the pilot would save (internal):</label>
+    <input type="text" placeholder="e.g. ~4 hrs/wk">
+  </div>
+  <div class="q"><label class="qtext">Fit for Dime AI? (right-sized, can deliver, they'll actually use it)</label>
+    <input type="text" placeholder="Yes / Maybe / No">
+  </div>
+  <div class="q"><label class="qtext">Red flags / hesitations / data-quality issues</label>
+    <textarea placeholder="e.g. messy data, compliance-sensitive, indecisive, budget wall..."></textarea>
+  </div>
+  <div class="q"><label class="qtext">Consent / data-minimization confirmed? (no credentials, no client-data dump)</label>
+    <input type="text" placeholder="Yes — audit is notes on where AI plugs in, not a data pull">
+  </div>
+</section>
+
+<section>
+  <h2>Run-the-call cheat sheet</h2>
+  <ul>
+    <li><b>Frame around their job, not the tech.</b> Never ask "do you use automations?" Ask "how does X happen for you today?"</li>
+    <li><b>One question per turn.</b> Avoid leading "wouldn't it be great if..." — gets agreeable worthless answers.</li>
+    <li><b>Chore scale:</b> "Is this task (a) enjoyable skill work, (b) OK admin, (c) pure grind?" Every 'c' is a candidate.</li>
+    <li><b>Dread ranking:</b> "Rank these 2–3 from most to least dreaded" → priority list without math.</li>
+    <li><b>Frequency × annoyance, never "how many hours."</b> They can't estimate hours; they CAN estimate counts.</li>
+    <li><b>Bridges between apps = plug-in points.</b> Every manual copy/paste between two tools is an opportunity.</li>
+    <li><b>Right-size to what they DO at volume now</b>, not what a consultant imagines they should do.</li>
+    <li><b>Augmentation drift kills the audit.</b> One "replaces your staff" sentence loses the whole deal.</li>
+    <li><b>Verify integrations exist</b> before scoping — a tool with no API/connector = unbuildable.</li>
+    <li><b>Don't collect client business data.</b> Notes on where AI plugs in, never a dump of their CRM/email/books.</li>
+  </ul>
+</section>
+
+<footer>Dime AI — automation that plugs into the tools you already use · dimeai.dev</footer>
+</div>
+
+<script>
+function addOp(){
+  var list=document.getElementById('opList');
+  var b=document.createElement('div'); b.className='opblock';
+  b.innerHTML='<button class="rm" onclick="this.parentNode.remove()">✕ remove</button>'+
+    '<table><tr><td>Plug-in point</td><td><input placeholder="e.g. Inbox triage"></td></tr>'+
+    '<tr><td>What the agent handles (prep)</td><td><input placeholder="Sort, tag, draft replies in their voice"></td></tr>'+
+    '<tr><td>What the human keeps (decision)</td><td><input placeholder="Approve/send, complex or emotional"></td></tr>'+
+    '<tr><td>Never touches AI</td><td><input placeholder="e.g. sensitive data, final sign-off"></td></tr>'+
+    '<tr><td>Value to the owner</td><td><input placeholder="Inbox not a full-time job"></td></tr>'+
+    '<tr><td>Frequency / time saved</td><td><input placeholder="20 emails/day × ~5 min = ~1.5 hrs/day"></td></tr>'+
+    '<tr><td>Access path (can we reach the tool?)</td><td><input placeholder="Gmail API / Google Calendar / ..."></td></tr>'+
+    '<tr><td>Pain (1-5)</td><td><input type="number" min="1" max="5"></td></tr>'+
+    '<tr><td>Easy to automate (1-5)</td><td><input type="number" min="1" max="5"></td></tr>'+
+    '<tr><td>Score (pain×freq×easy)</td><td><input placeholder="auto: multiply"></td></tr>'+
+    '</table>';
+  list.appendChild(b);
+}
+addOp();
+</script>
+</body>
+</html>
