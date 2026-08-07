@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miketrismegistus.github.io/sitemap.xml
