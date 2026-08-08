@@ -63,6 +63,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1272,11 +1273,22 @@ strong {
   padding: 0.75rem 0.875rem;
   font-family: var(--font-sans);
   font-size: var(--text-base);
+  line-height: 1.4;
   color: var(--text-primary);
-  background: var(--bg-base);
+  /* Field well: slightly lighter than page base, reads as inset on --bg-card form */
+  background-color: var(--bg-hover); /* #1A222C */
+  background-image: none;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+  caret-color: var(--accent);
+  color-scheme: dark;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.form-field input[type="number"] {
+  -moz-appearance: textfield;
 }
 
 .form-field textarea {
@@ -1288,6 +1300,7 @@ strong {
 .form-field input::placeholder,
 .form-field textarea::placeholder {
   color: var(--text-dim);
+  opacity: 1;
 }
 
 .form-field input:hover,
@@ -1300,6 +1313,21 @@ strong {
   border-color: var(--accent);
   box-shadow: var(--focus);
   outline: none;
+  background-color: var(--bg-hover);
+}
+
+/* Kill browser autofill white/yellow wash (Chrome/Edge/Safari) */
+.form-field input:-webkit-autofill,
+.form-field input:-webkit-autofill:hover,
+.form-field input:-webkit-autofill:focus,
+.form-field textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-primary);
+  caret-color: var(--accent);
+  border: 1px solid var(--border);
+  /* inset box-shadow paints over UA autofill background */
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-hover) inset;
+  box-shadow: 0 0 0 1000px var(--bg-hover) inset;
+  transition: background-color 99999s ease-out;
 }
 
 .check-grid {
@@ -1322,33 +1350,36 @@ strong {
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   color: var(--text-muted);
-  background: var(--bg-base);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: border-color 0.15s var(--ease), background 0.15s var(--ease), color 0.15s var(--ease);
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease), color 0.15s var(--ease);
 }
 
 .check-item:hover {
-  border-color: var(--border);
+  border-color: var(--text-dim);
   color: var(--text-primary);
-  background: var(--bg-hover);
+  background-color: #1F2833;
 }
 
 .check-item:has(input:checked) {
   border-color: rgba(62, 207, 142, 0.45);
-  background: var(--accent-dim);
+  background-color: var(--accent-dim);
   color: var(--text-primary);
 }
 
-.check-item input {
+.check-item input[type="checkbox"] {
   margin-top: 0.2rem;
   flex-shrink: 0;
-  accent-color: var(--accent);
   width: 1rem;
   height: 1rem;
+  accent-color: var(--accent);
+  color-scheme: dark;
+  cursor: pointer;
 }
 
+/* Submit inherits .btn.btn-primary (accent fill, --bg-base text) — full width only */
 .form-submit {
   width: 100%;
   margin-top: var(--space-1);
