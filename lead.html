@@ -27,54 +27,292 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
-  <!-- Bulletproof form styles: inline so dark fields never depend on cached external CSS -->
+  <!--
+    Bulletproof lead form: full layout + dark terminal look inlined.
+    Previous pass only inlined colors — mobile still got browser-default
+    side-by-side labels, fieldset border, and inline-wrapping checkboxes
+    when external CSS was stale/cached. Layout lives here too.
+  -->
   <style>
     html { color-scheme: dark; }
 
-    .form-field input[type="text"],
-    .form-field input[type="email"],
-    .form-field input[type="number"],
-    .form-field textarea,
-    input[type="text"],
-    input[type="email"],
-    input[type="number"],
-    textarea {
-      background: #1A222C !important;
-      color: #E6EDF3 !important;
-      border: 1px solid #2A3441 !important;
-      border-radius: 6px;
+    .lead-layout {
+      max-width: 36rem;
+      width: 100%;
+    }
+
+    .lead-intro h1 {
+      max-width: none;
+      font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+      color: #E6EDF3;
+    }
+
+    .lead-intro .section-lead {
+      color: #8B9AAB;
+      margin: 0;
+    }
+
+    .lead-form {
+      display: block;
+      margin-top: 1.75rem;
+      padding: 1.25rem;
+      background: #151C24;
+      border: 1px solid #243040;
+      border-radius: 14px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (min-width: 768px) {
+      .lead-form { padding: 1.75rem; }
+    }
+
+    /* Stack every field: label above control — never side-by-side */
+    .lead-form .form-field {
+      display: block;
+      margin: 0 0 1.25rem;
+      width: 100%;
+    }
+
+    .lead-form .form-field > label,
+    .lead-form .form-fieldset > legend {
+      display: block;
+      width: 100%;
+      float: none;
+      font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #E6EDF3;
+      margin: 0 0 0.5rem;
+      padding: 0;
+    }
+
+    .lead-form .label-optional {
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 400;
+      color: #5C6B7A;
+    }
+
+    .lead-form .form-fieldset {
+      display: block;
+      border: 0 !important;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .lead-form .form-fieldset > legend {
+      margin-bottom: 0.25rem;
+    }
+
+    .lead-form .field-hint {
+      display: block;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.8125rem;
+      color: #5C6B7A;
+      margin: 0 0 0.75rem;
+      line-height: 1.4;
+    }
+
+    /* Full-width dark inputs — never shrink next to a label */
+    .lead-form .form-field input[type="text"],
+    .lead-form .form-field input[type="email"],
+    .lead-form .form-field input[type="number"],
+    .lead-form .form-field textarea {
+      display: block;
+      box-sizing: border-box;
+      width: 100% !important;
+      max-width: 100%;
+      min-height: 48px;
+      margin: 0;
       padding: 0.75rem 0.875rem;
-      font-family: inherit;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: #E6EDF3 !important;
+      background: #1A222C !important;
+      background-image: none !important;
+      border: 1px solid #2A3441 !important;
+      border-radius: 8px;
+      caret-color: #3ECF8E;
+      color-scheme: dark;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+    }
+
+    .lead-form .form-field input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .lead-form .form-field textarea {
+      min-height: 7.5rem;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .lead-form .form-field input::placeholder,
+    .lead-form .form-field textarea::placeholder {
+      color: #5C6B7A !important;
+      opacity: 1;
+    }
+
+    .lead-form .form-field input:hover,
+    .lead-form .form-field textarea:hover {
+      border-color: #3A4A5C !important;
+    }
+
+    .lead-form .form-field input:focus,
+    .lead-form .form-field textarea:focus,
+    .lead-form .form-field input:focus-visible,
+    .lead-form .form-field textarea:focus-visible {
+      border-color: #3ECF8E !important;
+      outline: none;
+      box-shadow: 0 0 0 2px #0B0F14, 0 0 0 4px rgba(62, 207, 142, 0.45);
+    }
+
+    .lead-form .form-field input:-webkit-autofill,
+    .lead-form .form-field input:-webkit-autofill:hover,
+    .lead-form .form-field input:-webkit-autofill:focus,
+    .lead-form .form-field textarea:-webkit-autofill {
+      -webkit-text-fill-color: #E6EDF3;
+      caret-color: #3ECF8E;
+      border: 1px solid #2A3441 !important;
+      -webkit-box-shadow: 0 0 0 1000px #1A222C inset;
+      box-shadow: 0 0 0 1000px #1A222C inset;
+      transition: background-color 99999s ease-out;
+    }
+
+    /* Checkbox tools: one column mobile, two from 480px — no free-flow wrap mess */
+    .lead-form .check-grid {
+      display: grid !important;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .lead-form .check-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .lead-form .check-item {
+      display: flex !important;
+      align-items: center;
+      gap: 0.625rem;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 44px;
+      margin: 0;
+      padding: 0.625rem 0.75rem;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      color: #8B9AAB;
+      background: #1A222C;
+      border: 1px solid #2A3441;
+      border-radius: 8px;
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .lead-form .check-item:hover {
+      border-color: #3A4A5C;
+      color: #E6EDF3;
+      background: #1F2833;
+    }
+
+    .lead-form .check-item:has(input:checked) {
+      border-color: rgba(62, 207, 142, 0.5);
+      background: rgba(62, 207, 142, 0.12);
+      color: #E6EDF3;
+    }
+
+    /* Custom checkbox — consistent cross-browser, not UA grey squares */
+    .lead-form .check-item input[type="checkbox"] {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      flex-shrink: 0;
+      width: 1.125rem;
+      height: 1.125rem;
+      margin: 0;
+      padding: 0;
+      border: 1.5px solid #3A4A5C;
+      border-radius: 4px;
+      background: #0B0F14;
+      cursor: pointer;
+      color-scheme: dark;
+      accent-color: #3ECF8E;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .lead-form .check-item input[type="checkbox"]:checked {
+      background: #3ECF8E;
+      border-color: #3ECF8E;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5' stroke='%230B0F14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 12px 12px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .lead-form .check-item input[type="checkbox"]:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #0B0F14, 0 0 0 4px rgba(62, 207, 142, 0.55);
+    }
+
+    /* Submit — full width, accent fill, readable dark text */
+    .lead-form .form-submit,
+    .lead-form button[type="submit"] {
+      display: block;
+      box-sizing: border-box;
+      width: 100% !important;
+      min-height: 52px;
+      margin: 0.25rem 0 0;
+      padding: 0.875rem 1.25rem;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      white-space: normal;
+      color: #0B0F14 !important;
+      background: #3ECF8E !important;
+      border: none !important;
+      border-radius: 10px;
+      cursor: pointer;
       -webkit-appearance: none;
       appearance: none;
     }
 
-    .form-field input::placeholder,
-    .form-field textarea::placeholder,
-    input::placeholder,
-    textarea::placeholder {
-      color: #8B98A5 !important;
-      opacity: 1;
-    }
-
-    .form-field input:focus,
-    .form-field textarea:focus,
-    input:focus,
-    textarea:focus {
-      border-color: #3ECF8E !important;
-      outline: none;
-    }
-
-    .form-submit button,
-    .form-submit .btn-primary {
-      background: #3ECF8E !important;
+    .lead-form .form-submit:hover,
+    .lead-form button[type="submit"]:hover {
+      background: #4FD99A !important;
       color: #0B0F14 !important;
-      border: none !important;
     }
 
-    .check-item input[type="checkbox"] {
-      accent-color: #3ECF8E;
-      color-scheme: dark;
+    .lead-form .form-submit:focus-visible,
+    .lead-form button[type="submit"]:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #0B0F14, 0 0 0 4px rgba(62, 207, 142, 0.55);
+    }
+
+    .lead-form .form-footnote {
+      margin: 1rem 0 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: #5C6B7A;
+      text-align: center;
+    }
+
+    .lead-alt-contact {
+      margin-top: 1.75rem;
+      font-size: 0.875rem;
+      color: #8B9AAB;
+      text-align: center;
     }
 
     .hp-field {

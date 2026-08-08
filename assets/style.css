@@ -1196,20 +1196,25 @@ strong {
   stroke: rgba(139, 154, 171, 0.45);
 }
 
-/* --- Lead form (public CTA) --- */
+/* --- Lead form (public CTA) ---
+   Layout must also live inline in lead.html (cache-proof). Keep these in sync. */
 .lead-section {
   padding-top: var(--space-7);
 }
 
 .lead-layout {
   max-width: 36rem;
+  width: 100%;
 }
 
 .lead-intro h1 {
-  max-width: 18ch;
+  max-width: none;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .lead-form {
+  display: block;
   margin-top: var(--space-6);
   padding: var(--space-5);
   background: var(--bg-card);
@@ -1225,35 +1230,43 @@ strong {
 }
 
 .form-field {
+  display: block;
   margin-bottom: var(--space-5);
+  width: 100%;
 }
 
-.form-field label,
-.form-fieldset legend {
+.form-field > label,
+.form-fieldset > legend {
   display: block;
+  width: 100%;
+  float: none;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 1.4;
   color: var(--text-primary);
-  margin-bottom: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0;
 }
 
 .form-fieldset {
+  display: block;
   border: 0;
   margin: 0 0 var(--space-5);
   padding: 0;
   min-width: 0;
 }
 
-.form-fieldset legend {
-  padding: 0;
+.form-fieldset > legend {
   margin-bottom: var(--space-1);
 }
 
 .field-hint {
+  display: block;
   font-size: var(--text-xs);
   color: var(--text-dim);
   margin: 0 0 var(--space-3);
+  line-height: 1.4;
 }
 
 .label-optional {
@@ -1268,12 +1281,16 @@ strong {
 .form-field input[type="email"],
 .form-field input[type="number"],
 .form-field textarea {
+  display: block;
+  box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
   min-height: 48px;
+  margin: 0;
   padding: 0.75rem 0.875rem;
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--text-primary);
   /* Field well: slightly lighter than page base, reads as inset on --bg-card form */
   background-color: var(--bg-hover); /* #1A222C */
@@ -1292,9 +1309,9 @@ strong {
 }
 
 .form-field textarea {
-  min-height: 7rem;
+  min-height: 7.5rem;
   resize: vertical;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .form-field input::placeholder,
@@ -1308,6 +1325,8 @@ strong {
   border-color: var(--text-dim);
 }
 
+.form-field input:focus,
+.form-field textarea:focus,
 .form-field input:focus-visible,
 .form-field textarea:focus-visible {
   border-color: var(--accent);
@@ -1332,7 +1351,9 @@ strong {
 
 .check-grid {
   display: grid;
+  grid-template-columns: 1fr;
   gap: var(--space-2);
+  width: 100%;
 }
 
 @media (min-width: 480px) {
@@ -1343,17 +1364,22 @@ strong {
 
 .check-item {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
+  align-items: center;
+  gap: 0.625rem;
+  box-sizing: border-box;
+  width: 100%;
   min-height: 44px;
-  padding: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: 0.625rem 0.75rem;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
+  line-height: 1.35;
   color: var(--text-muted);
   background-color: var(--bg-hover);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
+  user-select: none;
   transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease), color 0.15s var(--ease);
 }
 
@@ -1364,31 +1390,56 @@ strong {
 }
 
 .check-item:has(input:checked) {
-  border-color: rgba(62, 207, 142, 0.45);
+  border-color: rgba(62, 207, 142, 0.5);
   background-color: var(--accent-dim);
   color: var(--text-primary);
 }
 
 .check-item input[type="checkbox"] {
-  margin-top: 0.2rem;
+  -webkit-appearance: none;
+  appearance: none;
   flex-shrink: 0;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--accent);
-  color-scheme: dark;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid #3A4A5C;
+  border-radius: 4px;
+  background-color: var(--bg-base);
   cursor: pointer;
+  color-scheme: dark;
+  accent-color: var(--accent);
+  transition: border-color 0.12s var(--ease), background-color 0.12s var(--ease);
+}
+
+.check-item input[type="checkbox"]:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5' stroke='%230B0F14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 12px 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.check-item input[type="checkbox"]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
 }
 
 /* Submit inherits .btn.btn-primary (accent fill, --bg-base text) — full width only */
 .form-submit {
+  display: block;
   width: 100%;
   margin-top: var(--space-1);
+  white-space: normal;
+  min-height: 52px;
 }
 
 .form-footnote {
   margin-top: var(--space-4);
   margin-bottom: 0;
   font-size: var(--text-sm);
+  line-height: 1.5;
   color: var(--text-dim);
   text-align: center;
 }
