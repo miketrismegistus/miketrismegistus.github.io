@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /audit.html
+Disallow: /Dime_AI_Audit_Questionnaire.html
 
 Sitemap: https://dimeai.dev/sitemap.xml

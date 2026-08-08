@@ -1195,6 +1195,216 @@ strong {
   stroke: rgba(139, 154, 171, 0.45);
 }
 
+/* --- Lead form (public CTA) --- */
+.lead-section {
+  padding-top: var(--space-7);
+}
+
+.lead-layout {
+  max-width: 36rem;
+}
+
+.lead-intro h1 {
+  max-width: 18ch;
+}
+
+.lead-form {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 768px) {
+  .lead-form {
+    padding: var(--space-6);
+  }
+}
+
+.form-field {
+  margin-bottom: var(--space-5);
+}
+
+.form-field label,
+.form-fieldset legend {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.form-fieldset {
+  border: 0;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  min-width: 0;
+}
+
+.form-fieldset legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+}
+
+.field-hint {
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+  margin: 0 0 var(--space-3);
+}
+
+.label-optional {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--text-dim);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="number"],
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.875rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.form-field textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-dim);
+}
+
+.form-field input:hover,
+.form-field textarea:hover {
+  border-color: var(--text-dim);
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+  outline: none;
+}
+
+.check-grid {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 480px) {
+  .check-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.check-item:hover {
+  border-color: var(--border);
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.check-item:has(input:checked) {
+  border-color: rgba(62, 207, 142, 0.45);
+  background: var(--accent-dim);
+  color: var(--text-primary);
+}
+
+.check-item input {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+.form-footnote {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.lead-alt-contact {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Honeypot — hide from humans, keep in DOM for bots */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.thanks-section {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.thanks-inner {
+  max-width: 32rem;
+}
+
+.thanks-inner h1 {
+  margin-bottom: var(--space-4);
+}
+
+.thanks-inner .hero-actions {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.thanks-inner .contact-meta {
+  margin-top: var(--space-4);
+}
+
 .compare-note {
   margin-top: var(--space-5);
   max-width: 40rem;
