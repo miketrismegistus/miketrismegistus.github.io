@@ -27,6 +27,66 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <!-- Bulletproof form styles: inline so dark fields never depend on cached external CSS -->
+  <style>
+    html { color-scheme: dark; }
+
+    .form-field input[type="text"],
+    .form-field input[type="email"],
+    .form-field input[type="number"],
+    .form-field textarea,
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    textarea {
+      background: #1A222C !important;
+      color: #E6EDF3 !important;
+      border: 1px solid #2A3441 !important;
+      border-radius: 6px;
+      padding: 0.75rem 0.875rem;
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder,
+    input::placeholder,
+    textarea::placeholder {
+      color: #8B98A5 !important;
+      opacity: 1;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    input:focus,
+    textarea:focus {
+      border-color: #3ECF8E !important;
+      outline: none;
+    }
+
+    .form-submit button,
+    .form-submit .btn-primary {
+      background: #3ECF8E !important;
+      color: #0B0F14 !important;
+      border: none !important;
+    }
+
+    .check-item input[type="checkbox"] {
+      accent-color: #3ECF8E;
+      color-scheme: dark;
+    }
+
+    .hp-field {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
