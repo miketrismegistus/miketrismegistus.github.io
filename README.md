@@ -53,3 +53,7 @@ Then visit `http://localhost:8080`.
 4. Confirm the workflow succeeds; site is live at the stock Pages URL.
 
 Vault project notes: `STATUS.md`, `PLAN.md`, `Log.md` (not required for Pages).
+
+## License
+
+Code: MIT, see LICENSE. The Dime AI name, logo and written content are not covered by the code license.
