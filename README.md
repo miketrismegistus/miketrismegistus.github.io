@@ -54,6 +54,11 @@ Then visit `http://localhost:8080`.
 
 Vault project notes: `STATUS.md`, `PLAN.md`, `Log.md` (not required for Pages).
 
+## Contributing & Security
+
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for local preview instructions, brand guidelines, and PR verification steps.
+- See [SECURITY.md](SECURITY.md) for our security model and how to report vulnerabilities privately via GitHub Security Advisories.
+
 ## License
 
 Code: MIT, see LICENSE. The Dime AI name, logo and written content are not covered by the code license.
