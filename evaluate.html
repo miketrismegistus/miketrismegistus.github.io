@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!--
+  Headline alternatives (not shown on page):
+  - A: Your CMA, done before you're back in the car.
+  - B: The CMA app built for Winnipeg realtors.
+  - C: Photos, notes, comps, done. Branded CMA reports from your phone.
+-->
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluate by Dime AI: CMAs for Manitoba realtors</title>
+  <meta name="description" content="Evaluate is a mobile CMA app built for Winnipeg and Manitoba realtors. Walk the property, capture AI photo notes, add comps, and export a branded CMA report.">
+  <meta name="author" content="Dime AI">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dimeai.dev/evaluate">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dimeai.dev/evaluate">
+  <meta property="og:title" content="Evaluate by Dime AI: CMAs for Manitoba realtors">
+  <meta property="og:description" content="Evaluate is a mobile CMA app built for Winnipeg and Manitoba realtors. Walk the property, capture AI photo notes, add comps, and export a branded CMA report.">
+  <meta property="og:image" content="https://dimeai.dev/assets/og-evaluate.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Evaluate by Dime AI — Walk the house. Leave with the CMA.">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Dime AI">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Evaluate by Dime AI: CMAs for Manitoba realtors">
+  <meta name="twitter:description" content="Evaluate is a mobile CMA app built for Winnipeg and Manitoba realtors. Walk the property, capture AI photo notes, add comps, and export a branded CMA report.">
+  <meta name="twitter:image" content="https://dimeai.dev/assets/og-evaluate.png">
+
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F14'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='monospace' font-size='36' font-weight='600' fill='%233ECF8E'%3E$%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/evaluate.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Evaluate by Dime AI",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://dimeai.dev/evaluate",
+    "description": "Mobile CMA app built for Winnipeg and Manitoba realtors. Snap photos as you walk the property, turn them into editable notes, add comparable sales, and get a branded CMA report.",
+    "offers": {
+      "@type": "Offer",
+      "price": "19",
+      "priceCurrency": "CAD",
+      "description": "Founding-20 rate: CA$19/month CAD, locked for 12 months, then $29/month CAD. Limited to 20 founding seats."
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "Dime AI",
+      "url": "https://dimeai.dev/",
+      "email": "mailto:mike@dimeai.dev",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Winnipeg",
+        "addressRegion": "Manitoba",
+        "addressCountry": "CA"
+      }
+    }
+  }
+  </script>
+</head>
+<body class="eval-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Dime AI — home">
+        <span class="logo-prompt" aria-hidden="true">$</span>
+        <span class="logo-text">dime<span class="logo-dim">ai</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html#offers">Offers</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#process">Process</a></li>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="for-business-owners.html">For business owners</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a class="nav-cta" href="lead.html">Book audit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section id="top" class="hero eval-hero section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="eval-hero-inner reveal">
+          <p class="eval-lockup">
+            <span class="eval-lockup-product">Evaluate</span>
+            <span class="eval-lockup-by">by</span>
+            <span class="eval-lockup-parent"><span class="logo-prompt" aria-hidden="true">$</span> dime<span class="logo-dim">ai</span></span>
+          </p>
+          <h1 id="hero-heading">Walk the house. Leave with the CMA.</h1>
+          <p class="eval-hero-sub">Evaluate is a mobile CMA app built for Winnipeg and Manitoba realtors. Snap photos as you walk the property, let AI turn them into clean notes, add your comps, and get a branded CMA report you're proud to hand a seller.</p>
+          <div class="eval-hero-actions">
+            <a class="btn btn-primary" href="https://evaluate.dimeai.dev/?signup=1&amp;plan=founding#/settings">Claim a Founding Seat: CA$19/mo CAD</a>
+            <a class="btn btn-ghost" href="https://evaluate.dimeai.dev/?signup=1#/settings">Start a free trial: no card needed, 5 AI runs included</a>
+            <a class="eval-sample-link" href="#sample">See a sample report</a>
+          </div>
+          <p class="eval-hero-micro">20 founding seats. $19/mo CAD, locked for 12 months. Cancel any time in the billing portal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE PROBLEM -->
+    <section id="problem" class="section section-tinted" aria-labelledby="problem-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-label"><span class="prompt" aria-hidden="true">$</span> cat problem.md</p>
+          <h2 id="problem-heading">The listing appointment shouldn't start with a late night.</h2>
+        </header>
+        <div class="eval-problem-prose reveal">
+          <p>You walk the house and take photos on your phone. You scribble notes you'll half-remember later. Then you're home, at the laptop, matching photos to rooms, pulling comps, and wrestling a report template into shape.</p>
+          <p>The seller wants a number they can trust and a report that looks professional. You want your evening back.</p>
+          <p class="eval-problem-lead">Evaluate puts the whole CMA in your pocket, from the walkthrough to the finished report.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section id="how-it-works" class="section" aria-labelledby="how-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-label"><span class="prompt" aria-hidden="true">$</span> cat workflow.md</p>
+          <h2 id="how-heading">How It Works</h2>
+        </header>
+        <ol class="eval-steps">
+          <li class="process-step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <div class="step-body">
+              <h3>Walk the house.</h3>
+              <p>Take photos room by room in the app. AI writes notes on what it sees, and you edit or add your own as you go.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <span class="step-num" aria-hidden="true">02</span>
+            <div class="step-body">
+              <h3>Add your comps.</h3>
+              <p>Enter comparable sales and the details that matter. Your local knowledge stays in charge.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <span class="step-num" aria-hidden="true">03</span>
+            <div class="step-body">
+              <h3>Get your branded report.</h3>
+              <p>Evaluate builds a clean CMA report with your branding, ready to share with the seller.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. FEATURES -->
+    <section id="features" class="section section-tinted" aria-labelledby="features-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-label"><span class="prompt" aria-hidden="true">$</span> ls features/</p>
+          <h2 id="features-heading">Features</h2>
+        </header>
+        <div class="eval-features-grid">
+          <article class="eval-feature-card reveal">
+            <h3>Mobile-first walkthrough.</h3>
+            <p>Built for your phone, for use in the house rather than back at the office.</p>
+          </article>
+          <article class="eval-feature-card reveal">
+            <h3>AI photo notes.</h3>
+            <p>Photos come with written notes on condition, with a 1 to 5 condition rating per photo. You review and edit everything.</p>
+          </article>
+          <article class="eval-feature-card reveal">
+            <h3>Comps entry made simple.</h3>
+            <p>Add comparables in a clear, structured flow.</p>
+          </article>
+          <article class="eval-feature-card reveal">
+            <h3>Branded CMA reports.</h3>
+            <p>Your cover page, your standard attachments, and your choice of report font, so every report reinforces your brand.</p>
+          </article>
+          <article class="eval-feature-card reveal">
+            <h3>Built in Winnipeg, for Manitoba.</h3>
+            <p>Made by Dime AI, a local Winnipeg builder.</p>
+          </article>
+          <article class="eval-feature-card reveal">
+            <h3>Your judgment, not a black box.</h3>
+            <p>AI drafts the notes, and you set the value.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAMPLE CMA -->
+    <section id="sample" class="section" aria-labelledby="sample-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-label"><span class="prompt" aria-hidden="true">$</span> cat sample-cma.md</p>
+          <h2 id="sample-heading">Sample CMA Report</h2>
+        </header>
+
+        <article class="eval-sample-card reveal" aria-label="Fictional sample CMA report">
+          <header class="eval-sample-head">
+            <div>
+              <h3 class="eval-sample-subject">Sample property: 000 Example Avenue, Sampletown, MB (fictional)</h3>
+              <p class="eval-sample-specs">1,450 sq ft bungalow · 3 bed · 2 bath · built 1998 · finished basement · double garage</p>
+            </div>
+            <span class="eval-sample-badge">Sample only. Fictional property and numbers.</span>
+          </header>
+
+          <div class="table-wrap" role="region" aria-label="Example comparable sales table" tabindex="0">
+            <table class="data-table eval-comps-table" aria-label="Example comparable sales adjustments for a fictional property">
+              <thead>
+                <tr>
+                  <th scope="col">Comp</th>
+                  <th scope="col" class="num">Sold price</th>
+                  <th scope="col">Adjustments</th>
+                  <th scope="col" class="num">Adjusted price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Comp 1</th>
+                  <td class="num">CA$398,000</td>
+                  <td>
+                    +CA$8,000 (smaller home), −CA$5,000 (garage)
+                    <br>
+                    <span class="eval-adj-net">Net +CA$3,000</span>
+                  </td>
+                  <td class="num">CA$401,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">Comp 2</th>
+                  <td class="num">CA$415,000</td>
+                  <td>
+                    −CA$6,000 (updated kitchen), +CA$4,000 (no deck)
+                    <br>
+                    <span class="eval-adj-net">Net −CA$2,000</span>
+                  </td>
+                  <td class="num">CA$413,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">Comp 3</th>
+                  <td class="num">CA$405,000</td>
+                  <td>
+                    +CA$7,000 (older roof)
+                    <br>
+                    <span class="eval-adj-net">Net +CA$7,000</span>
+                  </td>
+                  <td class="num">CA$412,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="eval-sample-summary">
+            <div class="eval-metric">
+              <p class="eval-metric-label">Indicated range</p>
+              <p class="eval-metric-value">CA$401,000 to CA$413,000</p>
+            </div>
+            <div class="eval-metric">
+              <p class="eval-metric-label">Average adjusted value</p>
+              <p class="eval-metric-value">
+                about CA$408,700
+                <span class="eval-metric-sub">Exact average: CA$408,667</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="eval-sample-conclusion">
+            <h3>Agent conclusion (fictional example)</h3>
+            <p>Based on three recent bungalow sales in the same neighbourhood, adjusted for size, garage, kitchen updates, deck and roof age, the indicated range is CA$401,000 to CA$413,000 (about CA$408,700 on average). Positioning the listing near the middle of that range reflects the finished basement and double garage while staying competitive with updated homes nearby.</p>
+            <p class="eval-honesty">Estimates are an opinion of value, not an appraisal. You review every number.</p>
+          </div>
+
+          <p class="eval-sample-caption">The real report is a branded PDF and the adjustment math is shown line by line.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. FOUNDING-20 OFFER -->
+    <section id="founding" class="section section-tinted" aria-labelledby="founding-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-label"><span class="prompt" aria-hidden="true">$</span> cat founding-20.md</p>
+          <h2 id="founding-heading">20 founding seats. Then the price goes up.</h2>
+        </header>
+
+        <article class="eval-founding-card reveal">
+          <div class="eval-price-block">
+            <p class="eval-price-main">CA$19 / month for 12 months</p>
+            <p class="eval-price-after">then $29 / month after that</p>
+          </div>
+
+          <ul class="bullet-list">
+            <li><strong>$19/month CAD, locked for your first 12 months</strong></li>
+            <li>Then $29/month CAD (the regular Pro price)</li>
+            <li>Only <strong>20 seats</strong> at this price. Built with Manitoba agents in mind, and open to anyone.</li>
+            <li>Cancel any time in the billing portal. Your access lasts until the end of your current billing period.</li>
+          </ul>
+
+          <!-- HAND-UPDATED: change [X] to the real seats left. Do not hardcode anything else. -->
+          <p class="eval-seats">
+            <strong>Seats remaining: <span id="seats-remaining" data-seats-slot><mark class="placeholder" data-placeholder>[X]</mark></span> of 20</strong>
+            <span class="eval-seats-note">(updated by hand)</span>
+          </p>
+
+          <div class="eval-founding-actions">
+            <a class="btn btn-primary" href="https://evaluate.dimeai.dev/?signup=1&amp;plan=founding#/settings">Claim My Founding Seat</a>
+            <span class="eval-founding-or">Or:</span>
+            <a class="btn btn-ghost" href="https://evaluate.dimeai.dev/?signup=1#/settings">Start a free trial: no card needed, 5 AI runs included</a>
+          </div>
+
+          <p class="eval-founding-footnote">All prices in CAD. Seats are enforced in the app; if all 20 are taken, the button lands on the regular plan picker. Checkout by Stripe.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-label"><span class="prompt" aria-hidden="true">$</span> cat faq.md</p>
+          <h2 id="faq-heading">FAQ</h2>
+        </header>
+
+        <div class="eval-faq-list">
+          <article class="eval-faq-item reveal">
+            <h3>What is a CMA, and why does Evaluate do it on mobile?</h3>
+            <p>A comparative market analysis estimates a home's value from recent comparable sales. Most of the details that matter come from the walkthrough, so Evaluate captures them right there on your phone.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Does the AI set the price?</h3>
+            <p>No. AI helps write your photo notes and draft the report. You choose the comps and you set the value. Everything is editable.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>What does the Founding-20 price include?</h3>
+            <p>Evaluate at $19/month CAD, locked for 12 months, then $29/month CAD. No limit on runs, and CA$8 of AI usage included each month (it resets on the 1st, and you get a heads-up at 80%).</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Who can join?</h3>
+            <p>Anyone. Evaluate is built in Winnipeg with Manitoba realtors in mind, but founding seats are open to agents anywhere.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>What happens after the 20 seats are gone?</h3>
+            <p>New sign-ups pay the regular price. Founding members keep $19/month for their full first 12 months.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Can I cancel?</h3>
+            <p>Yes. Cancel any time in the billing portal, and you keep access until the end of your current billing period.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Can I try it first?</h3>
+            <p>Yes. Every new account gets a free trial with no card needed and no time limit. It includes 5 AI runs, so you can try it on a real walkthrough.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Is my data private?</h3>
+            <p>Your listings, photos and reports belong to you. <mark class="placeholder" data-placeholder>[Short, accurate privacy line here; link to privacy policy.]</mark></p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Does it read MLS sheets?</h3>
+            <p>You can upload MLS PDF sheets for the subject or up to 10 comps at a time. WRREB (Winnipeg Regional Real Estate Board) sheets are read in your browser without AI; other boards or scanned sheets can use AI, and anything AI fills in is flagged for your review. No MLS scraping. Seller names, agent and brokerage names and IDs, phone numbers, appointment details, commission info and driving directions from those sheets are never stored.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Can I use my own AI?</h3>
+            <p>Yes. Use included AI, bring your own AI key, or connect your own AI agent to Evaluate over MCP.</p>
+          </article>
+
+          <article class="eval-faq-item reveal">
+            <h3>Does it work on iPhone and Android?</h3>
+            <p>It installs from the browser. Android shows an install prompt; on iPhone use Safari, Share, Add to Home Screen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA -->
+    <section id="start" class="section contact" aria-labelledby="final-cta-heading">
+      <div class="container">
+        <div class="contact-inner reveal">
+          <p class="section-label"><span class="prompt" aria-hidden="true">$</span> evaluate --start</p>
+          <h2 id="final-cta-heading">Your next listing appointment, handled from your phone.</h2>
+          <p class="section-lead">Walk it, snap it, comp it, send it. Lock in $19/month CAD while founding seats last.</p>
+          <div class="eval-final-actions">
+            <a class="btn btn-primary btn-lg" href="https://evaluate.dimeai.dev/?signup=1&amp;plan=founding#/settings">Claim a Founding Seat</a>
+            <a class="btn btn-ghost btn-lg" href="https://evaluate.dimeai.dev/?signup=1#/settings">Start a free trial</a>
+          </div>
+          <p class="contact-meta">
+            dimeai.dev/evaluate
+            <span class="meta-sep" aria-hidden="true">·</span>
+            Made in Winnipeg by Dime AI
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="eval-lockup-product">Evaluate</span>
+        <span class="eval-lockup-by">by</span>
+        <span class="logo-prompt" aria-hidden="true">$</span>
+        <span>dime<span class="logo-dim">ai</span></span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html#offers">Offers</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#work">Work</a>
+        <a href="for-business-owners.html">For business owners</a>
+        <a href="index.html#about">About</a>
+        <a href="lead.html">Book audit</a>
+      </nav>
+      <nav class="eval-footer-legal" aria-label="Legal">
+        <a href="terms.html" data-legal-slot="terms">Terms</a>
+        <a href="privacy.html" data-legal-slot="privacy">Privacy</a>
+        <a href="refunds.html" data-legal-slot="refunds">Refunds</a>
+      </nav>
+      <p class="footer-copy">
+        <span>&copy; <span data-year></span> Dime AI</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>Manitoba, Canada · CT</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/script.js" defer></script>
+</body>
+</html>
