@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Evaluate by Dime AI — Landing page & legal placeholder styles
+   Evaluate by Dime AI — Landing page styles
    Mobile-first · reuses tokens from assets/style.css · Dime AI brand spec
    ========================================================================== */
 
@@ -73,18 +73,6 @@
   background: var(--bg-card);
   border-color: var(--text-muted);
   color: var(--text-primary);
-}
-
-/* --- Visible placeholder styling (neutral dashed outline, no orange/amber) --- */
-.placeholder {
-  display: inline;
-  background: var(--bg-hover);
-  color: var(--text-primary);
-  border: 1px dashed var(--eval-line-strong);
-  border-radius: 4px;
-  padding: 0.05em 0.35em;
-  font-family: var(--font-mono);
-  font-size: 0.92em;
 }
 
 /* --- Product lockup --- */
@@ -462,25 +450,6 @@
   margin-bottom: var(--space-5);
 }
 
-.eval-seats {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: var(--text-base);
-  color: var(--text-primary);
-  margin-bottom: var(--space-5);
-}
-
-.eval-seats-note {
-  font-size: 0.8125rem;
-  color: var(--text-dim);
-}
-
 .eval-founding-actions {
   display: flex;
   flex-direction: column;
@@ -556,62 +525,6 @@
     flex-wrap: wrap;
     align-items: center;
   }
-}
-
-/* --- Footer additions (legal row & lockup) --- */
-.eval-footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  width: 100%;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.eval-footer-legal a {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  text-decoration: none;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.eval-footer-legal a:hover {
-  color: var(--accent-text);
-}
-
-/* --- Legal placeholder pages (terms, privacy, refunds) --- */
-.eval-legal-main {
-  padding-block: var(--space-8);
-}
-
-.eval-legal-card {
-  max-width: 40rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: var(--space-6);
-  box-shadow: var(--shadow-card);
-}
-
-.eval-legal-card h1 {
-  margin-bottom: var(--space-4);
-}
-
-.eval-legal-card p {
-  font-size: var(--text-base);
-  line-height: 1.65;
-  margin-bottom: var(--space-5);
-}
-
-.eval-legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
