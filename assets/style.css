@@ -1563,3 +1563,308 @@ strong {
 .mid-cta-secondary a {
   color: var(--accent-text);
 }
+
+/* --- Offers section (index.html) & Office Assistant page (assistant.html) --- */
+.offers-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .offers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+@media (min-width: 768px) {
+  .offer-card {
+    padding: var(--space-6);
+  }
+}
+
+.offer-card:hover {
+  border-color: #2E3D4F;
+  background: var(--bg-hover);
+}
+
+.offer-card h3 {
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.offer-sub {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.offer-price {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  padding-top: var(--space-3);
+  margin-top: auto;
+  margin-bottom: var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.offer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 480px) {
+  .offer-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.section-tinted {
+  background: linear-gradient(180deg, transparent, rgba(18, 24, 31, 0.6) 12%, rgba(18, 24, 31, 0.6) 88%, transparent);
+}
+
+.offer-section-narrow {
+  max-width: 46rem;
+}
+
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--text-muted);
+  font-size: var(--text-base);
+}
+
+.bullet-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* Tables (responsive horizontal scroll on narrow screens) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-5);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.data-table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tbody th {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.data-table tbody td {
+  color: var(--text-muted);
+}
+
+.data-table tbody tr:last-child th,
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.data-table .row-highlight {
+  background: rgba(62, 207, 142, 0.06);
+}
+
+.data-table .row-highlight td,
+.data-table .row-highlight th {
+  color: var(--text-primary);
+}
+
+.comparison-summary {
+  max-width: 46rem;
+}
+
+.comparison-summary p {
+  font-size: var(--text-base);
+}
+
+.table-footnote {
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* What It Handles grid */
+.handles-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .handles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .handles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .handles-grid .handles-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.handles-grid .bento-card p {
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+/* Control callout & Guarantee */
+.callout-control,
+.guarantee-card {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  max-width: 46rem;
+}
+
+.guarantee-card {
+  margin-top: 0;
+  padding: var(--space-6);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.callout-control h3,
+.guarantee-card h2 {
+  margin-bottom: var(--space-3);
+}
+
+.callout-control p:last-child,
+.guarantee-card p:last-child {
+  margin-bottom: 0;
+}
+
+.not-included-box {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.not-included-box p {
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+.pricing-spots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.pricing-note {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+  margin: 0;
+}
+
+/* Visible placeholder styling (BRAND.md warn status token) */
+.placeholder {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  color: #E8B44C;
+  background: #2A2112;
+  border: 1px dashed #5A4720;
+  border-radius: 4px;
+  padding: 0.1em 0.45em;
+  line-height: 1.35;
+}
+
+/* Footer legal placeholder row */
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.footer-legal a {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-dim);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-legal a:hover {
+  color: var(--text-primary);
+}
