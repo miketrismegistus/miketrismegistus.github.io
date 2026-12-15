@@ -1,0 +1,10 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-trailing-whitespace": "off",
+    "form-dup-name": ["error", { "shared": ["radio", "checkbox", "submit"] }],
+    "no-inline-style": "off",
+    "no-implicit-button-type": "off",
+    "multiple-labeled-controls": "off"
+  }
+}
