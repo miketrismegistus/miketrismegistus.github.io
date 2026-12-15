@@ -72,6 +72,12 @@ npm run test:smoke    # loads every top-level .html at 1440x900 and 412x915, che
 └── README.md
 ```
 
+## Pending content (search for these comments)
+
+- `<!-- LEGAL-LINKS -->` in the footer of `index.html` and `assistant.html`: Terms, Privacy and Refunds links go back here once General Counsel's text is approved.
+- `<!-- SEATS-LEFT -->` in `assistant.html`: re-add a hand-updated "Founding spots left: N of 3" line when ready.
+- `<!-- TODO: switch to /evaluate -->` in `index.html`: the Evaluate card's Learn more button points at https://evaluate.dimeai.dev until the `/evaluate` landing page lands.
+
 ## Deploy
 
 Merging to `main` automatically triggers the GitHub Pages deploy workflow (`.github/workflows/deploy.yml`), which publishes the static site to `https://dimeai.dev/`.

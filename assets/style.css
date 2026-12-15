@@ -1832,39 +1832,4 @@ strong {
   margin: 0;
 }
 
-/* Visible placeholder styling (BRAND.md warn status token) */
-.placeholder {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  font-weight: 500;
-  color: #E8B44C;
-  background: #2A2112;
-  border: 1px dashed #5A4720;
-  border-radius: 4px;
-  padding: 0.1em 0.45em;
-  line-height: 1.35;
-}
 
-/* Footer legal placeholder row */
-.footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-}
-
-.footer-legal a {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-dim);
-  text-decoration: none;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.footer-legal a:hover {
-  color: var(--text-primary);
-}

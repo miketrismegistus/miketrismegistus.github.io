@@ -123,6 +123,11 @@ try {
       }
 
       const bodyText = await page.evaluate(() => document.body.innerText || "");
+      for (const banned of ["[placeholder]", "Founding spots left"]) {
+        if (bodyText.includes(banned)) {
+          failures.push(`${file} (${vp.name}): visible placeholder text "${banned}"`);
+        }
+      }
       const hourlyMatch = bodyText.match(HOURLY_PATTERN);
       if (hourlyMatch) {
         failures.push(`${file} (${vp.name}): prohibited hourly wording matched "${hourlyMatch[0]}"`);
