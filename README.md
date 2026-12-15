@@ -1,17 +1,18 @@
-# Mike P — Portfolio (Phase 1)
+# Dime AI — Marketing Site (`dimeai.dev`)
 
-Static consulting landing site for **Mike P**, AI systems builder & automation specialist (Manitoba, Canada).
+Static marketing site for **Dime AI** — custom AI tools and automation for small business (Winnipeg, Manitoba, Canada).
 
-**Live target:** [https://miketrismegistus.github.io/](https://miketrismegistus.github.io/)
+**Live site:** [https://dimeai.dev/](https://dimeai.dev/)
 
 ## Stack
 
 - Plain HTML / CSS / JS — no framework, no build step
+- Fonts: IBM Plex Mono (headings, wordmark, numbers) + Inter (body)
 - Deploy: GitHub Pages via Actions (`.github/workflows/deploy.yml`)
 
 ## Local preview
 
-Open `index.html` in a browser, or serve the folder:
+Open `index.html` in a browser, or serve the folder locally:
 
 ```bash
 # Python
@@ -21,38 +22,65 @@ python -m http.server 8080
 npx serve .
 ```
 
-Then visit `http://localhost:8080`.
+Then visit `http://localhost:8080` (or `http://localhost:8080/assistant.html`).
+
+## CI & local checks
+
+CI runs automatically on pull requests and pushes to `main` via `.github/workflows/ci.yml` (Node 22):
+
+```bash
+npm ci
+npm run validate      # html-validate on all *.html
+npm run check:links   # internal href/src resolution (/assistant -> assistant.html; /evaluate exempted until evaluate.html lands)
+npx playwright install chromium
+npm run test:smoke    # loads every top-level .html at 1440x900 and 412x915, checks 0 console/page errors, no mobile overflow, no hourly-rate wording
+```
 
 ## Content rules (non-negotiable)
 
-1. **No numbers** — no dollar amounts, no “N systems,” no challengeable stats. Proof is qualitative only.
-2. **No client names or identifiable details** — fully anonymized case study.
+1. **Flat CAD pricing and sourced comparisons only** — the old "no numbers / no dollar amounts" rule is superseded **only** for the published offers' flat CAD prices and the sourced Manitoba admin-cost comparison (annual totals only). Never show hourly rates, hourly wages, hours worked, or unverified stats.
+2. **No client names or identifiable details** — industry wording only; fully anonymized case study.
 3. **No real client screenshots** — hero uses a generic architecture SVG.
-4. **Broad positioning** — AI systems that replace repetitive work; not industry-locked.
-5. **Contact:** `mikepauls94@gmail.com` with subject `Automation audit request`.
-6. **No fabricated testimonials or logos.**
+4. **No fabricated testimonials or logos.**
+5. **Contact:** `mike@dimeai.dev`.
 
 ## Structure
 
-```
+```text
 .
-├── index.html
-├── assets/style.css
-├── assets/script.js
+├── index.html                    # Home page with Offers (Evaluate + Office Assistant)
+├── assistant.html                # Dime AI Office Assistant offer (/assistant)
+├── for-business-owners.html      # Multi-employee augmentation path
+├── lead.html                     # Automation audit intake form
+├── audit.html                    # Audit worksheet
+├── thanks.html                   # Form confirmation page
+├── assets/
+│   ├── style.css
+│   └── script.js
+├── scripts/
+│   ├── check-links.mjs           # Internal link checker
+│   └── smoke-test.mjs            # Playwright desktop + mobile smoke test
+├── .github/workflows/
+│   ├── ci.yml                    # PR & main validation workflow
+│   └── deploy.yml                # GitHub Pages deploy on push to main
+├── .htmlvalidate.json
+├── package.json
+├── package-lock.json
+├── CNAME
 ├── robots.txt
 ├── sitemap.xml
-├── .github/workflows/deploy.yml
 └── README.md
 ```
 
+## Pending content (search for these comments)
+
+- `<!-- LEGAL-LINKS -->` in the footer of `index.html` and `assistant.html`: Terms, Privacy and Refunds links go back here once General Counsel's text is approved.
+- `<!-- SEATS-LEFT -->` in `assistant.html`: re-add a hand-updated "Founding spots left: N of 3" line when ready.
+- `<!-- TODO: switch to /evaluate -->` in `index.html`: the Evaluate card's Learn more button points at https://evaluate.dimeai.dev until the `/evaluate` landing page lands.
+
 ## Deploy
 
-1. Create public repo `miketrismegistus.github.io` under the GitHub user of the same name.
-2. Push this folder’s site files to `main`.
-3. Enable **Settings → Pages → Source: GitHub Actions**.
-4. Confirm the workflow succeeds; site is live at the stock Pages URL.
-
-Vault project notes: `STATUS.md`, `PLAN.md`, `Log.md` (not required for Pages).
+Merging to `main` automatically triggers the GitHub Pages deploy workflow (`.github/workflows/deploy.yml`), which publishes the static site to `https://dimeai.dev/`.
 
 ## Contributing & Security
 
@@ -61,4 +89,4 @@ Vault project notes: `STATUS.md`, `PLAN.md`, `Log.md` (not required for Pages).
 
 ## License
 
-Code: MIT, see LICENSE. The Dime AI name, logo and written content are not covered by the code license.
+Code: MIT, see [LICENSE](LICENSE). The Dime AI name, logo and written content are not covered by the code license.
