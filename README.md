@@ -51,7 +51,7 @@ npm run test:smoke    # loads every top-level .html at 1440x900 and 412x915, che
 ├── index.html                    # Home page with Offers (Evaluate + Office Assistant)
 ├── assistant.html                # Dime AI Office Assistant offer (/assistant)
 ├── for-business-owners.html      # Multi-employee augmentation path
-├── lead.html                     # Automation audit intake form
+├── lead.html                     # 20-minute call page (mailto CTA)
 ├── audit.html                    # Audit worksheet
 ├── thanks.html                   # Form confirmation page
 ├── assets/
