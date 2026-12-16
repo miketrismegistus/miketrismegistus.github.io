@@ -1669,6 +1669,8 @@ strong {
 /* Tables (responsive horizontal scroll on narrow screens) */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background: var(--bg-card);
@@ -1744,6 +1746,8 @@ strong {
   font-size: var(--text-xs);
   line-height: 1.55;
   color: var(--text-dim);
+  /* Long source URLs must wrap, not push the page sideways at 360/384px (S27). */
+  overflow-wrap: anywhere;
 }
 
 /* What It Handles grid */
