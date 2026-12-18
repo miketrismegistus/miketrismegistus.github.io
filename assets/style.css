@@ -380,7 +380,8 @@ strong {
   color: var(--bg-base) !important;
 }
 
-@media (min-width: 768px) {
+/* Horizontal nav starts at 1024px: with Assistant and Evaluate added, the row no longer fits at 768-1023px. */
+@media (min-width: 1024px) {
   .nav-toggle {
     display: none;
   }
@@ -1110,7 +1111,7 @@ strong {
   background: var(--bg-hover);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-list a[aria-current="page"] {
     background: transparent;
     box-shadow: inset 0 -2px 0 var(--accent);
