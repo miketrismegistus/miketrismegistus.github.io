@@ -1626,6 +1626,7 @@ strong {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  margin-top: auto;
 }
 
 @media (min-width: 480px) {
