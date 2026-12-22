@@ -1,0 +1,25 @@
+# Dime AI Solutions
+
+> Dime AI Solutions builds focused web apps and done-for-you AI office assistants for solo operators and small businesses. Based in Winnipeg, Manitoba, Canada.
+
+## Public Pages
+
+- [Home](https://dimeai.dev/): Overview of Dime AI Solutions, done-for-you AI systems and workflow automation, and built-and-running web apps.
+- [Evaluate by Dime AI](https://dimeai.dev/evaluate): Mobile CMA app built for Winnipeg and Manitoba realtors — walkthrough photo notes, comparable sales, and branded CMA reports.
+- [Lodging by Dime AI](https://dimeai.dev/lodging): Shared booking calendar and lodge operations app built for small lodges, cabins, camps, and outfitters — Day, Week, Month, and Year calendar views up to 36 months ahead, conflict detection with same-day turnovers, separate Canadian and US dollar rate tables, frozen quote and booking snapshots, guest records, deposit tracking, and automated check-in and check-out reminders.
+- [Dime AI Office Assistant](https://dimeai.dev/assistant): Done-for-you hosted AI office assistant wired into your own Google Drive and GitHub accounts for inbox triage, drafting, scheduling, follow-ups, and business wiki organization.
+- [For Business Owners](https://dimeai.dev/for-business-owners.html): Augmentation-first AI workflow automation for multi-employee teams and branch managers.
+
+## Production Apps
+
+- [Evaluate](https://evaluate.dimeai.dev): Mobile comparative market analysis (CMA) web app for realtors.
+- [Lodging](https://lodging.dimeai.dev): Shared booking calendar and operations web app for lodges, cabins, camps, and outfitters (includes a "Try the demo" option on the sign-in screen).
+- [Ledger](https://ledger.dimeai.dev): Small-business bookkeeping and encrypted Document Vault.
+- [Runway](https://runway.dimeai.dev): Household and personal cash-flow and runway tracker.
+- [Reminders](https://reminders.dimeai.dev): Follow-ups, recurring tasks, and scheduled reminders.
+- [Booth Sheet](https://booth.dimeai.dev): Shop job time, piece rates, and payroll export tracking.
+
+## Contact
+
+- Email: mike@dimeai.dev
+- Location: Winnipeg, Manitoba, Canada (Central Time)
