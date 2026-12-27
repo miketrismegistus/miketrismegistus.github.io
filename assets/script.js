@@ -55,7 +55,7 @@
     window.addEventListener(
       "resize",
       function () {
-        if (window.matchMedia("(min-width: 1024px)").matches) {
+        if (window.matchMedia("(min-width: 1200px)").matches) {
           setOpen(false);
         }
       },

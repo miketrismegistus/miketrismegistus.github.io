@@ -302,7 +302,8 @@
 }
 
 .eval-comps-table {
-  min-width: 34rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .eval-comps-table tbody th {
@@ -323,6 +324,84 @@
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--accent-text);
+}
+
+@media (max-width: 719px) {
+  .eval-sample-card .table-wrap {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow-x: visible;
+  }
+
+  .eval-comps-table,
+  .eval-comps-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .eval-comps-table thead {
+    display: none;
+  }
+
+  .eval-comps-table tbody {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .eval-comps-table tbody tr {
+    display: block;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: var(--space-4);
+  }
+
+  .eval-comps-table tbody th {
+    display: block;
+    padding: 0 0 var(--space-2);
+    margin-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent-text);
+    white-space: normal;
+  }
+
+  .eval-comps-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: normal;
+  }
+
+  .eval-comps-table tbody td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .eval-comps-table tbody td.eval-adj-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: var(--space-1);
+  }
+
+  .eval-comps-table tbody td:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
 }
 
 .eval-sample-summary {
