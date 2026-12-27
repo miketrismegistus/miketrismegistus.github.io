@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -64,7 +64,7 @@
     <div class="container header-inner">
       <a class="logo" href="/" aria-label="Dime AI — home">
         <span class="logo-prompt" aria-hidden="true">$</span>
-        <span class="logo-text">dimeai</span>
+        <span class="logo-text">dime<span class="logo-dim">ai</span></span>
       </a>
 
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -75,13 +75,14 @@
 
       <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
         <ul class="nav-list">
+          <li><a href="/#offers">Offers</a></li>
           <li><a href="/assistant">Assistant</a></li>
           <li><a href="/evaluate">Evaluate</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#process">Process</a></li>
-          <li><a href="index.html#work">Work</a></li>
-          <li><a href="for-business-owners.html" aria-current="page">For business owners</a></li>
-          <li><a href="index.html#about">About</a></li>
+          <li><a href="/lodging">Lodging</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/for-business-owners.html" aria-current="page">For business owners</a></li>
+          <li><a href="/#about">About</a></li>
           <li><a class="nav-cta" href="mailto:mike@dimeai.dev?subject=Office%20Assistant%20call">Book a 20-minute call</a></li>
         </ul>
       </nav>
@@ -154,7 +155,7 @@
               <span class="diagram-badge diagram-badge-muted">Without AI</span>
             </figcaption>
             <div class="diagram-body">
-              <svg class="flow-svg compare-svg" viewBox="0 0 400 420" role="img" aria-labelledby="before-title before-desc">
+              <svg class="flow-svg compare-svg" viewBox="0 0 360 516" role="img" aria-labelledby="before-title before-desc">
                 <title id="before-title">Admin workflow without AI</title>
                 <desc id="before-desc">All incoming work lands on one human who triages, drafts, updates records, and follows up before they can do client-facing work.</desc>
                 <defs>
@@ -165,65 +166,62 @@
                     <path d="M0,0 L8,4 L0,8" fill="none" stroke="#8B9AAB" stroke-width="1.25"/>
                   </marker>
                 </defs>
-                <rect width="400" height="420" fill="url(#grid-before)"/>
+                <rect width="360" height="516" fill="url(#grid-before)"/>
 
-                <!-- Inputs -->
+                <!-- Inputs (2x2 grid) -->
                 <g class="node-group">
-                  <rect x="20" y="28" width="88" height="40" rx="6" class="node-box"/>
-                  <text x="64" y="46" text-anchor="middle" class="node-label">Email</text>
-                  <text x="64" y="60" text-anchor="middle" class="node-sub">new requests</text>
+                  <rect x="16" y="16" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="94" y="38" text-anchor="middle" class="node-label">Email</text>
+                  <text x="94" y="58" text-anchor="middle" class="node-sub">new requests</text>
                 </g>
                 <g class="node-group">
-                  <rect x="120" y="28" width="88" height="40" rx="6" class="node-box"/>
-                  <text x="164" y="46" text-anchor="middle" class="node-label">Calls</text>
-                  <text x="164" y="60" text-anchor="middle" class="node-sub">intake · hold</text>
+                  <rect x="188" y="16" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="266" y="38" text-anchor="middle" class="node-label">Calls</text>
+                  <text x="266" y="58" text-anchor="middle" class="node-sub">intake · hold</text>
                 </g>
                 <g class="node-group">
-                  <rect x="220" y="28" width="88" height="40" rx="6" class="node-box"/>
-                  <text x="264" y="46" text-anchor="middle" class="node-label">Bookings</text>
-                  <text x="264" y="60" text-anchor="middle" class="node-sub">calendar</text>
+                  <rect x="16" y="82" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="94" y="104" text-anchor="middle" class="node-label">Bookings</text>
+                  <text x="94" y="124" text-anchor="middle" class="node-sub">calendar</text>
                 </g>
                 <g class="node-group">
-                  <rect x="320" y="28" width="60" height="40" rx="6" class="node-box"/>
-                  <text x="350" y="46" text-anchor="middle" class="node-label">CRM</text>
-                  <text x="350" y="60" text-anchor="middle" class="node-sub">stale</text>
+                  <rect x="188" y="82" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="266" y="104" text-anchor="middle" class="node-label">CRM</text>
+                  <text x="266" y="124" text-anchor="middle" class="node-sub">stale</text>
                 </g>
 
-                <line x1="64" y1="68" x2="200" y2="108" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
-                <line x1="164" y1="68" x2="200" y2="108" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
-                <line x1="264" y1="68" x2="200" y2="108" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
-                <line x1="350" y1="68" x2="200" y2="108" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
+                <line x1="94" y1="136" x2="144" y2="164" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
+                <line x1="266" y1="136" x2="216" y2="164" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
 
                 <!-- Human bottleneck -->
                 <g class="node-group">
-                  <rect x="90" y="112" width="220" height="88" rx="8" class="node-box node-bottleneck"/>
-                  <text x="200" y="140" text-anchor="middle" class="node-label">One person does it all</text>
-                  <text x="200" y="160" text-anchor="middle" class="node-sub">triage · draft · log · reschedule</text>
-                  <text x="200" y="176" text-anchor="middle" class="node-sub">remind · chase · update records</text>
-                  <text x="200" y="192" text-anchor="middle" class="node-sub">then try to help the next client</text>
+                  <rect x="16" y="166" width="328" height="104" rx="8" class="node-box node-bottleneck"/>
+                  <text x="180" y="192" text-anchor="middle" class="node-label">One person does it all</text>
+                  <text x="180" y="214" text-anchor="middle" class="node-sub">triage · draft · log · reschedule</text>
+                  <text x="180" y="234" text-anchor="middle" class="node-sub">remind · chase · update records</text>
+                  <text x="180" y="254" text-anchor="middle" class="node-sub">then try to help the next client</text>
                 </g>
 
-                <line x1="200" y1="200" x2="200" y2="236" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
+                <line x1="180" y1="270" x2="180" y2="294" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
 
-                <!-- Outcomes -->
+                <!-- Outcomes (stacked full-width for readable labels without overlap) -->
                 <g class="node-group">
-                  <rect x="40" y="244" width="150" height="56" rx="6" class="node-box"/>
-                  <text x="115" y="268" text-anchor="middle" class="node-label">Context switching</text>
-                  <text x="115" y="284" text-anchor="middle" class="node-sub">inbox never clears</text>
+                  <rect x="16" y="296" width="328" height="54" rx="6" class="node-box"/>
+                  <text x="180" y="318" text-anchor="middle" class="node-label">Context switching</text>
+                  <text x="180" y="338" text-anchor="middle" class="node-sub">inbox never clears</text>
                 </g>
                 <g class="node-group">
-                  <rect x="210" y="244" width="150" height="56" rx="6" class="node-box"/>
-                  <text x="285" y="268" text-anchor="middle" class="node-label">High-value work waits</text>
-                  <text x="285" y="284" text-anchor="middle" class="node-sub">clients · decisions · care</text>
+                  <rect x="16" y="362" width="328" height="54" rx="6" class="node-box"/>
+                  <text x="180" y="384" text-anchor="middle" class="node-label">High-value work waits</text>
+                  <text x="180" y="404" text-anchor="middle" class="node-sub">clients · decisions · care</text>
                 </g>
 
-                <line x1="115" y1="300" x2="200" y2="336" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
-                <line x1="285" y1="300" x2="200" y2="336" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
+                <line x1="180" y1="416" x2="180" y2="440" class="flow-line muted-line" marker-end="url(#arrow-before)"/>
 
                 <g class="node-group">
-                  <rect x="80" y="340" width="240" height="56" rx="6" class="node-box node-gate-muted"/>
-                  <text x="200" y="364" text-anchor="middle" class="node-label">Growth work deferred</text>
-                  <text x="200" y="380" text-anchor="middle" class="node-sub">same headcount, same bottleneck</text>
+                  <rect x="16" y="442" width="328" height="58" rx="6" class="node-box node-gate-muted"/>
+                  <text x="180" y="466" text-anchor="middle" class="node-label">Growth work deferred</text>
+                  <text x="180" y="486" text-anchor="middle" class="node-sub">same headcount, same bottleneck</text>
                 </g>
               </svg>
             </div>
@@ -239,7 +237,7 @@
               <span class="diagram-badge">With AI agent</span>
             </figcaption>
             <div class="diagram-body">
-              <svg class="flow-svg compare-svg" viewBox="0 0 400 420" role="img" aria-labelledby="after-title after-desc">
+              <svg class="flow-svg compare-svg" viewBox="0 0 360 516" role="img" aria-labelledby="after-title after-desc">
                 <title id="after-title">Admin workflow with AI agent</title>
                 <desc id="after-desc">An AI agent handles repetitive triage, drafting, logging, and reminders. The human reviews and focuses on high-value client work.</desc>
                 <defs>
@@ -250,65 +248,63 @@
                     <path d="M0,0 L8,4 L0,8" fill="none" stroke="#3ECF8E" stroke-width="1.25"/>
                   </marker>
                 </defs>
-                <rect width="400" height="420" fill="url(#grid-after)"/>
+                <rect width="360" height="516" fill="url(#grid-after)"/>
 
-                <!-- Inputs -->
+                <!-- Inputs (2x2 grid) -->
                 <g class="node-group">
-                  <rect x="20" y="28" width="88" height="40" rx="6" class="node-box"/>
-                  <text x="64" y="46" text-anchor="middle" class="node-label">Email</text>
-                  <text x="64" y="60" text-anchor="middle" class="node-sub">new requests</text>
+                  <rect x="16" y="16" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="94" y="38" text-anchor="middle" class="node-label">Email</text>
+                  <text x="94" y="58" text-anchor="middle" class="node-sub">new requests</text>
                 </g>
                 <g class="node-group">
-                  <rect x="120" y="28" width="88" height="40" rx="6" class="node-box"/>
-                  <text x="164" y="46" text-anchor="middle" class="node-label">Calls</text>
-                  <text x="164" y="60" text-anchor="middle" class="node-sub">notes · voicemail</text>
+                  <rect x="188" y="16" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="266" y="38" text-anchor="middle" class="node-label">Calls</text>
+                  <text x="266" y="58" text-anchor="middle" class="node-sub">notes · voicemail</text>
                 </g>
                 <g class="node-group">
-                  <rect x="220" y="28" width="88" height="40" rx="6" class="node-box"/>
-                  <text x="264" y="46" text-anchor="middle" class="node-label">Bookings</text>
-                  <text x="264" y="60" text-anchor="middle" class="node-sub">calendar</text>
+                  <rect x="16" y="82" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="94" y="104" text-anchor="middle" class="node-label">Bookings</text>
+                  <text x="94" y="124" text-anchor="middle" class="node-sub">calendar</text>
                 </g>
                 <g class="node-group">
-                  <rect x="320" y="28" width="60" height="40" rx="6" class="node-box"/>
-                  <text x="350" y="46" text-anchor="middle" class="node-label">CRM</text>
-                  <text x="350" y="60" text-anchor="middle" class="node-sub">activity</text>
+                  <rect x="188" y="82" width="156" height="54" rx="6" class="node-box"/>
+                  <text x="266" y="104" text-anchor="middle" class="node-label">CRM</text>
+                  <text x="266" y="124" text-anchor="middle" class="node-sub">activity</text>
                 </g>
 
-                <line x1="64" y1="68" x2="200" y2="108" class="flow-line" marker-end="url(#arrow-after)"/>
-                <line x1="164" y1="68" x2="200" y2="108" class="flow-line" marker-end="url(#arrow-after)"/>
-                <line x1="264" y1="68" x2="200" y2="108" class="flow-line" marker-end="url(#arrow-after)"/>
-                <line x1="350" y1="68" x2="200" y2="108" class="flow-line" marker-end="url(#arrow-after)"/>
+                <line x1="94" y1="136" x2="144" y2="164" class="flow-line" marker-end="url(#arrow-after)"/>
+                <line x1="266" y1="136" x2="216" y2="164" class="flow-line" marker-end="url(#arrow-after)"/>
 
                 <!-- AI agent -->
                 <g class="node-group core">
-                  <rect x="90" y="112" width="220" height="72" rx="8" class="node-box node-core"/>
-                  <text x="200" y="140" text-anchor="middle" class="node-label accent">AI agent</text>
-                  <text x="200" y="158" text-anchor="middle" class="node-sub">triage · draft · log · remind</text>
-                  <text x="200" y="172" text-anchor="middle" class="node-sub">prep · queue for review</text>
+                  <rect x="16" y="166" width="328" height="82" rx="8" class="node-box node-core"/>
+                  <text x="180" y="192" text-anchor="middle" class="node-label accent">AI agent</text>
+                  <text x="180" y="214" text-anchor="middle" class="node-sub">triage · draft · log · remind</text>
+                  <text x="180" y="234" text-anchor="middle" class="node-sub">prep · queue for review</text>
                 </g>
 
-                <line x1="200" y1="184" x2="200" y2="216" class="flow-line" marker-end="url(#arrow-after)"/>
+                <line x1="180" y1="248" x2="180" y2="272" class="flow-line" marker-end="url(#arrow-after)"/>
 
                 <!-- Human high value -->
                 <g class="node-group">
-                  <rect x="90" y="220" width="220" height="72" rx="8" class="node-box node-gate"/>
-                  <text x="200" y="248" text-anchor="middle" class="node-label">Human · high-value work</text>
-                  <text x="200" y="266" text-anchor="middle" class="node-sub">approve · talk to clients</text>
-                  <text x="200" y="280" text-anchor="middle" class="node-sub">exceptions · judgment calls</text>
+                  <rect x="16" y="274" width="328" height="82" rx="8" class="node-box node-gate"/>
+                  <text x="180" y="300" text-anchor="middle" class="node-label">Human · high-value work</text>
+                  <text x="180" y="322" text-anchor="middle" class="node-sub">approve · talk to clients</text>
+                  <text x="180" y="342" text-anchor="middle" class="node-sub">exceptions · judgment calls</text>
                 </g>
 
-                <line x1="200" y1="292" x2="115" y2="328" class="flow-line" marker-end="url(#arrow-after)"/>
-                <line x1="200" y1="292" x2="285" y2="328" class="flow-line" marker-end="url(#arrow-after)"/>
+                <line x1="180" y1="356" x2="180" y2="380" class="flow-line" marker-end="url(#arrow-after)"/>
 
+                <!-- Outcomes (stacked full-width to match Before height and avoid cramped labels) -->
                 <g class="node-group">
-                  <rect x="40" y="332" width="150" height="56" rx="6" class="node-box"/>
-                  <text x="115" y="356" text-anchor="middle" class="node-label">Cleaner records</text>
-                  <text x="115" y="372" text-anchor="middle" class="node-sub">CRM stays current</text>
+                  <rect x="16" y="382" width="328" height="54" rx="6" class="node-box"/>
+                  <text x="180" y="404" text-anchor="middle" class="node-label">Cleaner records</text>
+                  <text x="180" y="424" text-anchor="middle" class="node-sub">CRM stays current</text>
                 </g>
                 <g class="node-group">
-                  <rect x="210" y="332" width="150" height="56" rx="6" class="node-box"/>
-                  <text x="285" y="356" text-anchor="middle" class="node-label">More client time</text>
-                  <text x="285" y="372" text-anchor="middle" class="node-sub">same team, higher output</text>
+                  <rect x="16" y="446" width="328" height="54" rx="6" class="node-box"/>
+                  <text x="180" y="468" text-anchor="middle" class="node-label">More client time</text>
+                  <text x="180" y="488" text-anchor="middle" class="node-sub">same team, higher output</text>
                 </g>
               </svg>
             </div>
@@ -443,15 +439,21 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="logo-prompt" aria-hidden="true">$</span>
-        <span>dimeai</span>
+        <span>dime<span class="logo-dim">ai</span></span>
         <span class="footer-tag">AI systems · automation</span>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#services">Services</a>
-        <a href="index.html#process">Process</a>
-        <a href="index.html#work">Work</a>
-        <a href="for-business-owners.html" aria-current="page">For business owners</a>
-        <a href="index.html#about">About</a>
+        <a href="/">Home</a>
+        <a href="/#offers">Offers</a>
+        <a href="/#apps">Apps</a>
+        <a href="/assistant">Assistant</a>
+        <a href="/evaluate">Evaluate</a>
+        <a href="/lodging">Lodging</a>
+        <a href="/#services">Services</a>
+        <a href="/#process">Process</a>
+        <a href="/#work">Work</a>
+        <a href="/for-business-owners.html" aria-current="page">For business owners</a>
+        <a href="/#about">About</a>
         <a href="mailto:mike@dimeai.dev?subject=Office%20Assistant%20call">Book a 20-minute call</a>
       </nav>
       <p class="footer-copy">

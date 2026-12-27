@@ -84,14 +84,14 @@
 
       <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="index.html#offers">Offers</a></li>
+          <li><a href="/#offers">Offers</a></li>
           <li><a href="/assistant">Assistant</a></li>
           <li><a href="/evaluate" aria-current="page">Evaluate</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#process">Process</a></li>
-          <li><a href="index.html#work">Work</a></li>
-          <li><a href="for-business-owners.html">For business owners</a></li>
-          <li><a href="index.html#about">About</a></li>
+          <li><a href="/lodging">Lodging</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/for-business-owners.html">For business owners</a></li>
+          <li><a href="/#about">About</a></li>
           <li><a class="nav-cta" href="mailto:mike@dimeai.dev?subject=Office%20Assistant%20call">Book a 20-minute call</a></li>
         </ul>
       </nav>
@@ -233,33 +233,30 @@
               <tbody>
                 <tr>
                   <th scope="row">Comp 1</th>
-                  <td class="num">CA$398,000</td>
-                  <td>
-                    +CA$8,000 (smaller home), −CA$5,000 (garage)
-                    <br>
+                  <td class="num" data-label="Sold price">CA$398,000</td>
+                  <td class="eval-adj-cell" data-label="Adjustments">
+                    <span>+CA$8,000 (smaller home), −CA$5,000 (garage)</span>
                     <span class="eval-adj-net">Net +CA$3,000</span>
                   </td>
-                  <td class="num">CA$401,000</td>
+                  <td class="num" data-label="Adjusted price">CA$401,000</td>
                 </tr>
                 <tr>
                   <th scope="row">Comp 2</th>
-                  <td class="num">CA$415,000</td>
-                  <td>
-                    −CA$6,000 (updated kitchen), +CA$4,000 (no deck)
-                    <br>
+                  <td class="num" data-label="Sold price">CA$415,000</td>
+                  <td class="eval-adj-cell" data-label="Adjustments">
+                    <span>−CA$6,000 (updated kitchen), +CA$4,000 (no deck)</span>
                     <span class="eval-adj-net">Net −CA$2,000</span>
                   </td>
-                  <td class="num">CA$413,000</td>
+                  <td class="num" data-label="Adjusted price">CA$413,000</td>
                 </tr>
                 <tr>
                   <th scope="row">Comp 3</th>
-                  <td class="num">CA$405,000</td>
-                  <td>
-                    +CA$7,000 (older roof)
-                    <br>
+                  <td class="num" data-label="Sold price">CA$405,000</td>
+                  <td class="eval-adj-cell" data-label="Adjustments">
+                    <span>+CA$7,000 (older roof)</span>
                     <span class="eval-adj-net">Net +CA$7,000</span>
                   </td>
-                  <td class="num">CA$412,000</td>
+                  <td class="num" data-label="Adjusted price">CA$412,000</td>
                 </tr>
               </tbody>
             </table>
@@ -390,18 +387,22 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="eval-lockup-product">Evaluate</span>
-        <span class="eval-lockup-by">by</span>
         <span class="logo-prompt" aria-hidden="true">$</span>
         <span>dime<span class="logo-dim">ai</span></span>
+        <span class="footer-tag">AI systems · automation</span>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#offers">Offers</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#process">Process</a>
-        <a href="index.html#work">Work</a>
-        <a href="for-business-owners.html">For business owners</a>
-        <a href="index.html#about">About</a>
+        <a href="/">Home</a>
+        <a href="/#offers">Offers</a>
+        <a href="/#apps">Apps</a>
+        <a href="/assistant">Assistant</a>
+        <a href="/evaluate" aria-current="page">Evaluate</a>
+        <a href="/lodging">Lodging</a>
+        <a href="/#services">Services</a>
+        <a href="/#process">Process</a>
+        <a href="/#work">Work</a>
+        <a href="/for-business-owners.html">For business owners</a>
+        <a href="/#about">About</a>
         <a href="mailto:mike@dimeai.dev?subject=Office%20Assistant%20call">Book a 20-minute call</a>
       </nav>
       <!-- LEGAL-LINKS -->
