@@ -322,6 +322,34 @@ try {
           }
         }
 
+        // Assistant comparison table fits on phones (360px & 390px) without column clipping or sideways scroll
+        if (file === "assistant.html" && (vp.checkMobileUi || vp.checkMobile360)) {
+          const tableCheck = await page.evaluate(() => {
+            const wrap = document.querySelector("#comparison .table-wrap");
+            const table = document.querySelector("#comparison .data-table");
+            if (!wrap || !table) return { ok: false, reason: "missing comparison table" };
+            const wrapRect = wrap.getBoundingClientRect();
+            const cells = Array.from(table.querySelectorAll("th, td"));
+            const clipped = cells
+              .filter((c) => {
+                const r = c.getBoundingClientRect();
+                return r.right > wrapRect.right + 1 || r.right > window.innerWidth + 1;
+              })
+              .map((c) => c.textContent.trim().slice(0, 24));
+            return {
+              ok: wrap.scrollWidth <= wrap.clientWidth + 1 && clipped.length === 0,
+              scrollWidth: wrap.scrollWidth,
+              clientWidth: wrap.clientWidth,
+              clipped,
+            };
+          });
+          if (!tableCheck.ok) {
+            failures.push(
+              `${file} (${vp.name}): comparison table clipped (scrollWidth=${tableCheck.scrollWidth}, clientWidth=${tableCheck.clientWidth}, clipped=${JSON.stringify(tableCheck.clipped)})`
+            );
+          }
+        }
+
         // Bug 5: Diagram captions readable (>= 12px rendered) without overlap on phones
         if ((file === "index.html" || file === "for-business-owners.html") && vp.checkMobileUi) {
           const diagramIssues = await page.evaluate(() => {
