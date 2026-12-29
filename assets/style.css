@@ -1746,6 +1746,21 @@ strong {
   text-align: right;
 }
 
+@media (max-width: 560px) {
+  #comparison .data-table {
+    font-size: var(--text-xs);
+  }
+
+  #comparison .data-table th,
+  #comparison .data-table td {
+    padding: 0.7rem 0.55rem;
+  }
+
+  #comparison .data-table .num {
+    white-space: normal;
+  }
+}
+
 .data-table .row-highlight {
   background: rgba(62, 207, 142, 0.06);
 }
