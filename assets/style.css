@@ -1747,16 +1747,16 @@ strong {
 }
 
 @media (max-width: 560px) {
-  .data-table {
+  #comparison .data-table {
     font-size: var(--text-xs);
   }
 
-  .data-table th,
-  .data-table td {
+  #comparison .data-table th,
+  #comparison .data-table td {
     padding: 0.7rem 0.55rem;
   }
 
-  .data-table .num {
+  #comparison .data-table .num {
     white-space: normal;
   }
 }
